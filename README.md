@@ -22,6 +22,10 @@ npm run dev            # http://localhost:5173
 
 The dev server forwards `/api` to the Vendraw API, so no CORS change is needed on Vendraw. To host VenDev on its own domain, add that domain to Vendraw's `CORS_ORIGINS` and set `VITE_API_BASE` to the API URL.
 
+## Deploy (Vercel)
+
+Import the repo in Vercel; `vercel.json` sets the Vite build and forwards `/api/*` to the Vendraw staging API on Vercel's side, so the browser never calls Vendraw cross-origin and Vendraw's CORS settings stay unchanged. Point it at another environment by editing the `/api` rewrite.
+
 ## Stack
 
 Vue 3, TypeScript, Vite, Vue Router, Pinia. Styling starts from the v8 prototype's stylesheet (`src/styles/prototype.css`).
